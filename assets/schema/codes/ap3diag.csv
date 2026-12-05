@@ -1,0 +1,118 @@
+AP3DIAG,label,body_system,operative,anzics_addition
+101,Cardiogenic shock,Cardiovascular,non-operative,False
+102,Cardiac arrest,Cardiovascular,non-operative,False
+103,Aortic aneurysm,Cardiovascular,non-operative,False
+104,Congestive heart failure,Cardiovascular,non-operative,False
+105,Peripheral vascular disease,Cardiovascular,non-operative,False
+106,Rhythm disturbance,Cardiovascular,non-operative,False
+107,Acute myocardial infarction,Cardiovascular,non-operative,False
+108,Hypertension,Cardiovascular,non-operative,False
+109,Other cardiovascular disease,Cardiovascular,non-operative,False
+110,Cardiomyopathy,Cardiovascular,non-operative,False
+111,Unstable angina,Cardiovascular,non-operative,False
+201,Aspiration pneumonia,Respiratory,non-operative,False
+202,Respiratory neoplasm including larynx/trachea,Respiratory,non-operative,False
+203,Respiratory arrest,Respiratory,non-operative,False
+204,Pulmonary oedema – non-cardiac,Respiratory,non-operative,False
+206,Chronic obstructive pulmonary disease,Respiratory,non-operative,False
+207,Pulmonary embolism,Respiratory,non-operative,False
+208,Mechanical airway obstruction,Respiratory,non-operative,False
+209,Asthma,Respiratory,non-operative,False
+210,Parasitic pneumonia,Respiratory,non-operative,False
+211,Other respiratory diseases,Respiratory,non-operative,False
+212,Bacterial pneumonia,Respiratory,non-operative,False
+213,Viral pneumonia,Respiratory,non-operative,False
+301,Hepatic failure,Gastrointestinal,non-operative,False
+303,GI bleeding – varices,Gastrointestinal,non-operative,False
+305,GI bleeding – ulcer/laceration,Gastrointestinal,non-operative,False
+306,GI bleeding – diverticulosis,Gastrointestinal,non-operative,False
+307,Other GI disease,Gastrointestinal,non-operative,False
+308,GI perforation,Gastrointestinal,non-operative,False
+309,GI obstruction,Gastrointestinal,non-operative,False
+310,GI vascular insufficiency,Gastrointestinal,non-operative,False
+311,Pancreatitis,Gastrointestinal,non-operative,False
+312,GI cancer,Gastrointestinal,non-operative,False
+313,Other GI inflammatory disease,Gastrointestinal,non-operative,False
+401,Intracerebral haemorrhage,Neurological,non-operative,False
+402,Subarachnoid haemorrhage,Neurological,non-operative,False
+403,Stroke,Neurological,non-operative,False
+404,Neurologic infection,Neurological,non-operative,False
+405,Neurologic neoplasm,Neurological,non-operative,False
+406,Neuromuscular disease,Neurological,non-operative,False
+407,Seizure,Neurological,non-operative,False
+408,Other neurologic disease,Neurological,non-operative,False
+409,Epidural haematoma,Neurological,non-operative,False
+410,Coma,Neurological,non-operative,False
+501,"Sepsis, other than urinary",Sepsis,non-operative,False
+502,Sepsis of urinary tract origin,Sepsis,non-operative,False
+503,"Sepsis with shock, other than urinary",Sepsis,non-operative,False
+504,Sepsis of urinary tract origin with shock,Sepsis,non-operative,True
+601,Head trauma +/- multi trauma,Trauma,non-operative,False
+602,Multiple trauma excluding head,Trauma,non-operative,False
+603,Burns,Trauma,non-operative,True
+604,Multi trauma with spinal injury,Trauma,non-operative,True
+605,Isolated cervical spine injury,Trauma,non-operative,True
+701,Metabolic coma,Metabolic,non-operative,False
+702,Diabetic ketoacidosis,Metabolic,non-operative,False
+703,Drug overdose,Metabolic,non-operative,False
+704,Other metabolic disorders,Metabolic,non-operative,False
+801,Coagulopathy/Neutropaenia/Thrombocytopaenia,Haematological,non-operative,False
+802,Other haematologic disorders,Haematological,non-operative,False
+901,Renal disorders,Renal/Genitourinary,non-operative,False
+902,Pre-eclampsia,Renal/Genitourinary,non-operative,False
+903,"Haemorrhage, post-partum (female only)",Renal/Genitourinary,non-operative,False
+1101,Musculoskeletal/Skin disease,Musculoskeletal/Skin disease,non-operative,False
+1102,Cellulitis/Soft tissue infection,Musculoskeletal/Skin disease,non-operative,False
+0,No diagnosis entered,Undefined/Unknown,non-operative,False
+1202,Peripheral vascular disease,Cardiovascular,post-operative,False
+1203,Peripheral artery bypass graft,Cardiovascular,post-operative,False
+1204,Elective AAA,Cardiovascular,post-operative,False
+1205,Carotid endarterectomy,Cardiovascular,post-operative,False
+1206,Valvular heart surgery,Cardiovascular,post-operative,False
+1207,Coronary artery bypass grafts,Cardiovascular,post-operative,True
+1208,Other cardiovascular diseases,Cardiovascular,post-operative,False
+1209,Dissecting aortic aneurysm,Cardiovascular,post-operative,False
+1210,Ruptured aortic aneurysm,Cardiovascular,post-operative,False
+1211,Aorto-femoral bypass graft,Cardiovascular,post-operative,False
+1212,CABG with valve repair/replacement,Cardiovascular,post-operative,False
+1213,Endoluminal aortic repair,Cardiovascular,post-operative,True
+1301,Respiratory infection,Respiratory,post-operative,False
+1302,Respiratory neoplasm – lung,Respiratory,post-operative,False
+1303,"Respiratory neoplasm – mouth, larynx, sinus, trachea",Respiratory,post-operative,False
+1304,Other respiratory diseases,Respiratory,post-operative,False
+1401,GI perforation/rupture (not peritonitis),Gastrointestinal,post-operative,False
+1403,GI bleeding,Gastrointestinal,post-operative,False
+1404,GI obstruction,Gastrointestinal,post-operative,False
+1405,GI neoplasm,Gastrointestinal,post-operative,False
+1406,Cholecystitis/Cholangitis,Gastrointestinal,post-operative,False
+1407,Liver transplant,Gastrointestinal,post-operative,False
+1408,Other GI diseases,Gastrointestinal,post-operative,False
+1409,Fistula/Abscess surgery,Gastrointestinal,post-operative,False
+1410,GI vascular ischaemia resection surgery,Gastrointestinal,post-operative,False
+1411,Pancreatitis,Gastrointestinal,post-operative,False
+1412,Peritonitis,Gastrointestinal,post-operative,False
+1413,Other GI inflammatory disease,Gastrointestinal,post-operative,False
+1501,Intracerebral haemorrhage,Neurological,post-operative,False
+1502,Subdural/Epidural haematoma,Neurological,post-operative,False
+1503,Subarachnoid haemorrhage,Neurological,post-operative,False
+1504,Laminectomy/Spinal cord surgery,Neurological,post-operative,False
+1505,Craniotomy for neoplasm,Neurological,post-operative,False
+1506,Other neurologic disease,Neurological,post-operative,False
+1601,Head trauma +/- multi trauma,Trauma,post-operative,False
+1602,Multiple trauma excluding head,Trauma,post-operative,False
+1603,Burns,Trauma,post-operative,True
+1604,Multi trauma with spinal injury,Trauma,post-operative,True
+1605,Isolated cervical spine injury,Trauma,post-operative,True
+1701,Renal neoplasm,Renal/Genitourinary,post-operative,False
+1703,Other renal diseases,Renal/Genitourinary,post-operative,False
+1704,Kidney transplant,Renal/Genitourinary,post-operative,False
+1705,Genitourinary surgery/procedure,Renal/Genitourinary,post-operative,False
+1801,Hysterectomy,Gynaecological,post-operative,False
+1802,Pregnancy-related disorder,Gynaecological,post-operative,False
+1803,Other gynaecological disease,Gynaecological,post-operative,False
+1902,Orthopaedic surgery,Musculoskeletal,post-operative,False
+1903,Skin surgery,Musculoskeletal,post-operative,False
+1904,Cellulitis/Soft tissue infection,Musculoskeletal,post-operative,False
+2101,Haematological disease,Haematological,post-operative,False
+2201,Metabolic disease,Metabolic,post-operative,False
+0,No diagnosis entered,Undefined/Unknown,post-operative,False

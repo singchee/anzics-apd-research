@@ -1,0 +1,21 @@
+# One environment holding Python, R and the R packages the patterns need.
+# conda installs R the same way on Windows, Mac and Linux, which uv cannot do.
+#   conda env create -f environment.yml
+#   conda activate apd-ai-kit
+name: apd-ai-kit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas
+  - numpy
+  - matplotlib
+  - jupyterlab
+  - r-base=4.4
+  - r-lme4        # glmer, the mixed-effects logistic regression
+  - r-jsonlite    # reads the model settings Python passes to R
+  - r-arrow       # reads the model rows as parquet (fast on millions of rows)
+  - pyarrow       # writes the parquet file from pandas
+  - pip
+  - pip:
+      - ipython-autotime   # %load_ext autotime: shows when each cell last ran

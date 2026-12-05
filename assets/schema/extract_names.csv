@@ -1,0 +1,18 @@
+extract_name,submission_name,meaning,status
+SiteID,(held by ANZICS CORE),Hospital/ICU identifier assigned by CORE,seen in a 2025 CORE research extract
+HospitalClassification,(held by ANZICS CORE),"1 Rural/Regional, 2 Metropolitan, 3 Tertiary/Teaching, 4 Private (dictionary codes; extracts may carry the labels)",seen in a 2025 CORE research extract
+JurisdictionName,(held by ANZICS CORE),State/territory or NZ,seen in a 2025 CORE research extract
+PatientID,PATIENTID,Hospital record number (unique within a site only),seen in a 2025 CORE research extract
+postcode,POSTCODE,Residential postcode,seen in a 2025 CORE research extract
+ICU_AD_DTM,ICU_AD_DT + ICU_AD_TM,ICU admission date and time combined,seen in a 2025 CORE research extract
+ICU_HRS,(derived),ICU length of stay in hours,seen in a 2025 CORE research extract
+HOSP_HRS,(derived),Hospital length of stay in hours,seen in a 2025 CORE research extract
+DIED_ICU,(derived from ICU_OUTCM),1 = died in ICU,seen in a 2025 CORE research extract
+DIED_HOSP,(derived from HOSP_OUTCM),1 = died in hospital,seen in a 2025 CORE research extract
+READMITTED,(derived),ICU readmission within the hospital stay (CORE definition),seen in a 2025 CORE research extract; confirm definition with CORE
+ELECT,(legacy),Elective admission flag from an earlier dictionary version; not in v7,seen in a 2025 CORE research extract; confirm definition with CORE
+ANZRODIsSMR,(derived),1 = eligible for the ANZROD SMR (CORE's rule set),seen in a 2025 CORE research extract
+ANZRODRiskofDeath_old,(derived),ANZROD predicted risk of death (earlier calibration),seen in a 2025 CORE research extract; state the version used
+Apache3Score,(derived),APACHE III score,seen in a 2025 CORE research extract
+Apache3IsSMR,(derived),1 = eligible for the APACHE III SMR,seen in a 2025 CORE research extract
+Apache3RiskOfDeath,(derived),APACHE III-J predicted risk of death,seen in a 2025 CORE research extract

@@ -1,0 +1,62 @@
+# apd-research: an AI agent skill for ANZICS APD data
+
+**Status: draft, not yet public. Not affiliated with or endorsed by ANZICS.**
+
+A skill (the open Agent Skills format, `SKILL.md`) that helps AI coding assistants work with
+ANZICS CORE Adult Patient Database data: Claude Code, Codex, GitHub Copilot, Cursor and
+others that read skills. The assistant gets the field definitions, cohort rules and a
+risk-adjusted mortality model; the real data stays on your machine and is run by you.
+
+## What the assistant sees
+
+Only the skill's name and one-line description, until a task needs it. Then `SKILL.md`
+(about 100 lines). Reference notes load only when relevant, and the field schema is read
+through `scripts/lookup.py`, so it never enters the assistant's context whole.
+
+## Install
+
+Copy this folder into your assistant's skills folder:
+
+| Assistant | Project | Personal |
+|---|---|---|
+| Claude Code | `.claude/skills/apd-research/` | `~/.claude/skills/apd-research/` |
+| Codex, Cursor and others | `.agents/skills/apd-research/` | `~/.agents/skills/apd-research/` |
+
+Then, in your analysis folder:
+
+```
+python <skills folder>/apd-research/scripts/init_project.py .
+```
+
+This adds `AGENTS.md`, the privacy and method rules every assistant reads on every task,
+whether or not it loads the skill.
+
+## Privacy, and what this does not do
+
+- The assistant is told never to read or run code on your data, and the helpers return
+  only aggregate results. An assistant that can run commands on the machine holding the
+  data can still ignore those instructions. This kit makes exposure less likely; it
+  cannot make it impossible. If you need that guarantee, keep the data on a machine the
+  assistant cannot reach.
+- It does not give you access to APD data, ethics approval or a data agreement.
+- Results for publication or presentation need ANZICS CORE approval.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `SKILL.md` | What the assistant reads first |
+| `references/` | Cohort rules and study designs, risk adjustment, linkage |
+| `scripts/lookup.py` | Field and code lookup |
+| `scripts/init_project.py` | Sets up an analysis folder |
+| `assets/apd_kit/` | Derived variables, exclusion funnel, R model and its runner |
+| `assets/schema/` | Fields and codes from the APD Data Dictionary v7 |
+| `assets/project_template/` | AGENTS.md, environment.yml, example notebook |
+| `dev/` | Maintainer scripts: rebuild the schema from the dictionary PDF |
+
+## Setting up R
+
+R runs as a separate program (`Rscript`). rpy2 is not used: it has no ready-made Windows
+build for Python 3.13 and needs Rtools to compile. Either `conda env create -f
+environment.yml`, or install R (Windows: `winget install RProject.R`) and run
+`Rscript apd_kit/setup_r.R`.
