@@ -79,7 +79,51 @@ and HDU care types (`CARETYPE`).
 Common sensitivity analyses: drop the COVID years (2020-2021); drop patients ventilated on
 day one; repeat with APACHE III risk instead of ANZROD; compare linked and unlinked records.
 
-## 5. Software and reporting
+## 5. The pipeline in Sing's ANZICS papers (SES 2025, COVID 2023)
+
+Both repos (github.com/singchee/ANZICS-SES, github.com/singchee/ANZICS_COVID) run the same
+pipeline on a CORE research extract. Follow it for this kind of study.
+
+1. **Select columns:** PatientID, SiteID, HospitalClassification, JurisdictionName, postcode,
+   AGE, SEX, AP3DIAG, AP3_SUBCODE, ELECT, ELECT_SURG, PLAN_ICU, READMITTED, ICU_AD_DTM,
+   ICU_SRCE, ICU_OUTCM, ICU_HRS, HOSP_OUTCM, HOSP_HRS, DIED_ICU, DIED_HOSP, ANZRODIsSMR,
+   ANZRODRiskofDeath_old, Apache3Score, FRAILTY, organ support flags (INV_IND, NIV_IND,
+   RENAL_IND, ECMO_IND, INOTROP_IND), PANDEMIC.
+2. **Tidy:** binary flags missing -> 0; `ANZROD = ANZRODRiskofDeath_old` (both papers used the
+   older calibration although the COVID extract also had `ANZRODRiskOfDeath`; say which and
+   why); `SEX` I or blank -> O. Do not set a missing *outcome* to 0: apply the SMR filter
+   first, or drop missing outcomes, so unknown outcomes are not counted as survivors.
+3. **Exclusions, in this order** (`CORE_EXTRACT_MORTALITY_STEPS`): `ANZRODIsSMR == 1`; New
+   Zealand out; `READMITTED == 0`; transfers in out (`ICU_SRCE` 5, 6); transfers out to
+   another ICU out (`ICU_OUTCM` 5); palliative care / organ donation out (`TREAT_LMT` 3, 4).
+   Then the study window (SES: before 2020; COVID: Jan 2016 to Jun 2022) and study-specific
+   rules. The SMR flag already removes most of what follows it (CORE excludes under-16s,
+   readmissions, palliative care, organ donation and missing physiology or outcome from the
+   ANZROD SMR), which is why one paper filtered readmissions and the other filtered
+   treatment limitation without changing the cohort much.
+4. **Elective surgery:** `(PLAN_ICU == 1 & ELECT_SURG == 1) | ELECT == 1`
+   (`is_planned_elective_surgery()`). The SES paper excluded these admissions; the COVID
+   paper kept them and described them. Decide which the question needs.
+5. **COVID-related admissions:** exclude when `PANDEMIC == 1` or the sub-diagnosis is one of
+   the 22 pandemic-associated sub-codes (`is_pandemic_related()`; the list matches
+   dictionary v7). Monthly COVID counts used sub-codes 204.02 and 213.02 with
+   `PANDEMIC != 2`. Compare sub-codes as text with two decimals, not as floats.
+6. **Diagnosis groups:** the same `case_when` in both papers (`diagnosis_group_ses()`, with
+   the post-operative codes 1701-2201 the original missed now mapped).
+7. **Table 1:** `tableone` stratified by the exposure; median (IQR) for AGE, APACHE scores,
+   ANZROD and lengths of stay; standardised differences, not p-values.
+8. **Model:** `glmer(DIED_HOSP ~ ANZROD + HospitalClassification + exposure + (1|SiteID))`,
+   bobyqa optimiser. Exposure was IRSAD decile, remoteness and year (SES) or admission month
+   as a factor (COVID). Odds ratios come from `tidy(..., effects = "fixed")` then `exp()`.
+   In this kit: `fit_risk_adjusted_glmer()`, with ANZROD on the log-odds scale.
+9. **Subgroups:** refit the same model on subsets (hospital type, state group, age 65+).
+10. **Time series (COVID):** monthly adjusted odds ratios relative to the first month; then
+    segmented regression for breakpoints, interrupted time series (step and slope change at
+    March 2020), seasonal decomposition, ARIMA with step and ramp terms, and an EWMA chart
+    of observed vs ANZROD-expected deaths (`ewma_observed_expected()`; ANZICS uses a weight of
+    0.005). Build month numbers from dates (`months_since()`), never hard-coded positions.
+
+## 6. Software and reporting
 
 - Mixed models: R `lme4::glmer` through `apd_kit/r_glmer.py` (see risk-adjustment.md).
   Many earlier CORE papers used Stata.

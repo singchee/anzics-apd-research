@@ -32,16 +32,28 @@ COMORB_POSITIONS = ["AIDS", "Hepatic failure", "Lymphoma", "Metastatic cancer", 
 # ---------------------------------------------------------------------------
 # Admission type
 # ---------------------------------------------------------------------------
+def is_planned_elective_surgery(df):
+    """True for a planned ICU admission after elective surgery: (PLAN_ICU == 1 AND ELECT_SURG == 1) OR ELECT == 1.
+
+    ELECT_SURG alone is not enough: an elective operation can lead to an unplanned ICU admission after
+    an intra-operative complication (dictionary examples for ELECT_SURG and PLAN_ICU). The APACHE II
+    chronic health points use the same pair. ELECT is a legacy elective-admission flag that CORE
+    research extracts still carry for older years; it is OR'd in when present, as in the SES (2025)
+    and COVID (2023) papers. Missing flags count as 0.
+    """
+    plan = df["PLAN_ICU"].fillna(0) == 1
+    elect_surg = df["ELECT_SURG"].fillna(0) == 1
+    elect = df["ELECT"].fillna(0) == 1 if "ELECT" in df.columns else False
+    return (plan & elect_surg) | elect
+
+
 def admission_type(df):
     """Return 'elective surgical', 'emergency surgical' or 'non-surgical' for each admission.
 
-    Elective surgical = PLAN_ICU == 1 AND ELECT_SURG == 1. ELECT_SURG alone is not enough: an elective
-    operation can lead to an unplanned ICU admission after an intra-operative complication
-    (dictionary examples for ELECT_SURG and PLAN_ICU). The APACHE II chronic health points use the
-    same pair. Surgical = ICU source OT/Recovery, or a post-operative diagnosis (code 1200 and above)
-    after transfer straight from another hospital's theatre.
+    Elective surgical = is_planned_elective_surgery(). Surgical = ICU source OT/Recovery, or a
+    post-operative diagnosis (code 1200 and above) after transfer straight from another hospital's theatre.
     """
-    elective = (df["PLAN_ICU"] == 1) & (df["ELECT_SURG"] == 1)
+    elective = is_planned_elective_surgery(df)
     surgical = (df["ICU_SRCE"] == ICU_SRCE_OT) | (df["AP3DIAG"] >= 1200)
     return pd.Series(np.select([elective, surgical], ["elective surgical", "emergency surgical"],
                                default="non-surgical"), index=df.index)
@@ -60,6 +72,26 @@ def is_transfer_out(df):
 def is_palliative_or_donation(df):
     """True when the admission goal was palliative care of a dying patient or potential organ donation."""
     return df["TREAT_LMT"].isin([TREAT_LMT_PALLIATIVE, TREAT_LMT_ORGAN_DONATION])
+
+
+# APACHE III-J sub-diagnosis codes labelled "associated with suspected or confirmed pandemic infection".
+# Same 22 codes as the COVID (2023) paper's list; checked against Data Dictionary v7 on 5 Dec 2026.
+PANDEMIC_SUBCODES = ["101.03", "102.03", "104.02", "106.05", "107.06", "110.02", "203.02", "204.02",
+                     "206.02", "208.02", "209.02", "210.03", "212.03", "213.02", "301.05", "404.04",
+                     "501.07", "503.02", "704.12", "901.08", "1101.10", "1102.02"]
+PANDEMIC_TESTED_POSITIVE = 1
+PANDEMIC_START = "2020-03-01"  # national emergency declared; the COVID paper's start of the pandemic period
+
+
+def subcode_text(series):
+    """Sub-diagnosis codes as text with two decimals, so 1101.1 and 1101.10 match (never compare them as floats)."""
+    return pd.to_numeric(series, errors="coerce").map(lambda x: "" if pd.isna(x) else f"{x:.2f}")
+
+
+def is_pandemic_related(df):
+    """True when the patient tested positive (PANDEMIC == 1) or the sub-diagnosis is a pandemic-associated code."""
+    positive = df["PANDEMIC"] == PANDEMIC_TESTED_POSITIVE if "PANDEMIC" in df.columns else False
+    return positive | subcode_text(df["AP3_SUBCODE"]).isin(PANDEMIC_SUBCODES)
 
 
 # ---------------------------------------------------------------------------
@@ -98,6 +130,41 @@ def hours_between(start, end):
     """Hours from start to end; negative or impossible values become missing."""
     hours = (end - start).dt.total_seconds() / 3600
     return hours.where(hours >= 0)
+
+
+# ---------------------------------------------------------------------------
+# Time: month series and periods (instead of hard-coded series numbers)
+# ---------------------------------------------------------------------------
+def admission_month(admit_datetime):
+    """Calendar month of ICU admission as a pandas Period (2020-03), for monthly series and month factors."""
+    return pd.to_datetime(admit_datetime).dt.to_period("M")
+
+
+def months_since(admit_datetime, start):
+    """Whole months from start (0 in the start month, negative before), for segmented and interrupted time series."""
+    month = admission_month(admit_datetime)
+    start = pd.Period(start, freq="M")
+    return month.map(lambda m: (m - start).n)
+
+
+def ewma_observed_expected(died, risk, weight=0.005, start=None, limit_sd=3):
+    """Exponentially weighted moving averages of observed deaths and ANZROD-expected deaths, with control limits.
+
+    Rows must be in admission order. weight 0.005 is the value ANZICS CORE uses (noted in the COVID
+    paper's code); smaller weights smooth more. start defaults to the mean risk. Returns a table with
+    ewma_observed, ewma_expected, lower and upper limits.
+    """
+    died = pd.Series(died).astype(float).to_numpy()
+    risk = pd.Series(risk).astype(float).to_numpy()
+    obs = exp = float(np.nanmean(risk)) if start is None else start
+    var = 0.0
+    rows = []
+    for d, r in zip(died, risk):
+        obs = obs * (1 - weight) + weight * d
+        exp = exp * (1 - weight) + weight * r
+        var = weight ** 2 * r * (1 - r) + (1 - weight) ** 2 * var
+        rows.append((obs, exp, exp - limit_sd * np.sqrt(var), exp + limit_sd * np.sqrt(var)))
+    return pd.DataFrame(rows, columns=["ewma_observed", "ewma_expected", "lower", "upper"])
 
 
 # ---------------------------------------------------------------------------
@@ -161,7 +228,21 @@ def apply_funnel(df, steps):
     return df, pd.DataFrame(rows)
 
 
-# the exclusions most ANZICS CORE mortality papers share; drop or add steps to suit the question
+# Steps for a CORE research extract, in the order both of Sing's papers applied them (SES 2025, COVID 2023).
+# ANZRODIsSMR == 1 already removes, by CORE's rules, patients under 16, readmissions, palliative care and
+# organ donation, and missing physiology or outcome; the later steps repeat some of that, so the funnel
+# shows most removals at the first step. Keep them anyway: they document the intent and protect
+# against an extract whose SMR flag is defined differently.
+CORE_EXTRACT_MORTALITY_STEPS = [
+    ("Eligible for the ANZROD SMR (ANZRODIsSMR == 1)", lambda d: d["ANZRODIsSMR"] == 1),
+    ("Australian ICUs only (New Zealand excluded)", lambda d: d["JurisdictionName"] != "NZ"),
+    ("Not a readmission (READMITTED == 0)", lambda d: d["READMITTED"].fillna(0) == 0),
+    ("Not an inter-hospital transfer in (ICU_SRCE not 5 or 6)", lambda d: ~is_interhospital_transfer_in(d)),
+    ("Not transferred out to another ICU (ICU_OUTCM != 5)", lambda d: d["ICU_OUTCM"] != ICU_OUTCM_TO_OTHER_ICU),
+    ("Not admitted for palliative care or organ donation", lambda d: ~is_palliative_or_donation(d)),
+]
+
+# the exclusions most ANZICS CORE mortality papers share, from submission fields; drop or add steps to suit the question
 STANDARD_MORTALITY_STEPS = [
     ("Adults (age 16 and over)", lambda d: d["AGE"] >= 16),
     ("Index ICU admission in the hospital stay (readmissions removed)", lambda d: d["icu_episode"] == 1),

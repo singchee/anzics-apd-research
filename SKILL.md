@@ -51,10 +51,13 @@ and ask the user for their column list if unsure.
 ## Defaults worth knowing before reading further
 
 - One row = one ICU admission. Keep the index admission per hospital stay for outcomes.
-- Elective surgical admission = `PLAN_ICU == 1` AND `ELECT_SURG == 1` (not ELECT_SURG alone).
-- Standard mortality exclusions: age under 16, readmissions, transfers in from another
-  hospital (`ICU_SRCE` 5 or 6), palliative care or organ donation (`TREAT_LMT` 3 or 4),
-  missing outcome, missing diagnosis.
+- Elective surgical admission = (`PLAN_ICU == 1` AND `ELECT_SURG == 1`) OR legacy `ELECT == 1`
+  (not ELECT_SURG alone).
+- Standard mortality exclusions on a CORE extract, in order: `ANZRODIsSMR == 1`, New
+  Zealand out, readmissions, transfers in (`ICU_SRCE` 5 or 6), transfers out to another ICU
+  (`ICU_OUTCM` 5), palliative care or organ donation (`TREAT_LMT` 3 or 4). Never turn a
+  missing outcome into 0.
+- COVID-related admissions: `PANDEMIC == 1` or one of 22 pandemic sub-codes.
 - Risk adjustment: log-odds of ANZROD + hospital type (+ year), site as a random intercept.
   Do not also adjust for variables already inside ANZROD.
 
@@ -68,9 +71,10 @@ and ask the user for their column list if unsure.
 
 ## Code in the project (after init)
 
-- `apd_kit/derive.py`: `admission_type`, `icu_episode_number`, `died_in_hospital`,
-  `unpack_yn_string`, `is_frail`, `diagnosis_group_ses`, `apply_funnel`,
-  `STANDARD_MORTALITY_STEPS`.
+- `apd_kit/derive.py`: `is_planned_elective_surgery`, `admission_type`, `is_pandemic_related`,
+  `icu_episode_number`, `died_in_hospital`, `unpack_yn_string`, `is_frail`,
+  `diagnosis_group_ses`, `months_since`, `ewma_observed_expected`, `apply_funnel`,
+  `CORE_EXTRACT_MORTALITY_STEPS` (CORE extract) and `STANDARD_MORTALITY_STEPS` (submission fields).
 - `apd_kit/r_glmer.py`: `fit_risk_adjusted_glmer()` runs `apd_kit/glmer_risk_adjusted.R`
   with Rscript and returns aggregate tables only. Do not write a new glmer call.
 
