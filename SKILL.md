@@ -18,6 +18,25 @@ variables that ANZICS CORE papers use, and a mixed-effects mortality model in R.
 - Never print hospital or site names.
 - If the project has no `AGENTS.md` with these rules, set it up first (below).
 
+## First use: check privacy settings
+
+Before any other APD work in a project, run (read-only):
+
+```
+python scripts/privacy_check.py --project PROJECT_FOLDER
+```
+
+- `STATUS: protected`: say so in one line and carry on.
+- `STATUS: not protected`: show the user the result and the rule (`--propose`), and ask
+  whether to add it, and at which scope: **user** (all their projects) or **project**.
+  Some users already manage privacy settings at user level in their own way; if they say
+  so, accept it and carry on. Never run `--apply` without the user's yes and their chosen scope.
+- `STATUS: unknown`: ask the user to set `APD_DATA_PATH` first.
+
+The deny rule blocks Claude Code's file tools from the data folder; it does not block every
+shell command, so the rules below still apply. Other assistants have their own permission
+settings, which this check does not cover.
+
 ## Start of a project
 
 Run once, from the skill folder:

@@ -74,6 +74,8 @@ def main():
 
     print("\nNext: put the real data OUTSIDE this folder and set APD_DATA_PATH to it;"
           " set up R (see environment.yml); run the example notebook.")
+    print("Privacy settings are yours to choose: check them with"
+          f" python {Path(__file__).resolve().parent / 'privacy_check.py'} --project {project}")
 
 
 if __name__ == "__main__":

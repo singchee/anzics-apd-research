@@ -31,6 +31,12 @@ python <skills folder>/apd-research/scripts/init_project.py .
 This adds `AGENTS.md`, the privacy and method rules every assistant reads on every task,
 whether or not it loads the skill.
 
+**Privacy settings are yours to set.** On first use the assistant runs
+`scripts/privacy_check.py`, which reports whether a Claude Code deny rule keeps it out of your
+data folder (at user or project level). If none is found it shows you the rule and asks
+whether to add it, and where. It never changes your settings without your yes. If you
+already manage this at user level, say so and it carries on.
+
 ## Privacy, and what this does not do
 
 - The assistant is told never to read or run code on your data, and the helpers return
@@ -49,6 +55,7 @@ whether or not it loads the skill.
 | `references/` | Cohort rules and study designs, risk adjustment, linkage |
 | `scripts/lookup.py` | Field and code lookup |
 | `scripts/init_project.py` | Sets up an analysis folder |
+| `scripts/privacy_check.py` | Reports, and with your yes adds, a Claude Code rule keeping the assistant out of the data folder |
 | `assets/apd_kit/` | Derived variables, exclusion funnel, R model and its runner |
 | `assets/schema/` | Fields and codes from the APD Data Dictionary v7 |
 | `assets/project_template/` | AGENTS.md, environment.yml, example notebook |
