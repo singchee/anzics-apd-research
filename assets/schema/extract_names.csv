@@ -1,5 +1,7 @@
 extract_name,submission_name,meaning,status
 SiteID,(held by ANZICS CORE),Hospital/ICU identifier assigned by CORE,seen in a 2025 CORE research extract
+DSITEID,(held by ANZICS CORE),De-identified site ID; use as the site random effect; cannot be matched to a hospital,seen in a 2026 CORE research extract
+AdmEpisode,(derived),ICU admission number within the hospital stay: 0 and 1 are both the first admission; 2+ are readmissions,seen in a 2026 CORE research extract
 HospitalClassification,(held by ANZICS CORE),"1 Rural/Regional, 2 Metropolitan, 3 Tertiary/Teaching, 4 Private (dictionary codes; extracts may carry the labels)",seen in a 2025 CORE research extract
 JurisdictionName,(held by ANZICS CORE),State/territory or NZ,seen in a 2025 CORE research extract
 PatientID,PATIENTID,Hospital record number (unique within a site only),seen in a 2025 CORE research extract
@@ -11,7 +13,7 @@ DIED_ICU,(derived from ICU_OUTCM),1 = died in ICU,seen in a 2025 CORE research e
 DIED_HOSP,(derived from HOSP_OUTCM),1 = died in hospital,seen in a 2025 CORE research extract
 READMITTED,(derived),ICU readmission within the hospital stay (CORE definition),seen in a 2025 CORE research extract; confirm definition with CORE
 ELECT,(legacy),Elective admission flag from an earlier dictionary version; not in v7,seen in a 2025 CORE research extract; confirm definition with CORE
-ANZRODIsSMR,(derived),1 = eligible for the ANZROD SMR (CORE's rule set),seen in a 2025 CORE research extract
+ANZRODIsSMR,(derived),1 = eligible for the ANZROD SMR; in a 2026 extract it did NOT remove readmissions or under-16s,seen in 2025 and 2026 CORE research extracts
 ANZRODRiskofDeath_old,(derived),ANZROD predicted risk of death (earlier calibration),seen in a 2025 CORE research extract; state the version used
 Apache3Score,(derived),APACHE III score,seen in a 2025 CORE research extract
 Apache3IsSMR,(derived),1 = eligible for the APACHE III SMR,seen in a 2025 CORE research extract

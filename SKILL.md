@@ -72,10 +72,12 @@ and ask the user for their column list if unsure.
 - One row = one ICU admission. Keep the index admission per hospital stay for outcomes.
 - Elective surgical admission = (`PLAN_ICU == 1` AND `ELECT_SURG == 1`) OR legacy `ELECT == 1`
   (not ELECT_SURG alone).
-- Standard mortality exclusions on a CORE extract, in order: `ANZRODIsSMR == 1`, New
-  Zealand out, readmissions, transfers in (`ICU_SRCE` 5 or 6), transfers out to another ICU
+- Standard mortality exclusions on a CORE extract, in order, each its own funnel step:
+  `ANZRODIsSMR == 1`, age 16+, New Zealand out, readmissions (`AdmEpisode` 2+; 0 and 1 are
+  both first admissions), transfers in (`ICU_SRCE` 5 or 6), transfers out to another ICU
   (`ICU_OUTCM` 5), palliative care or organ donation (`TREAT_LMT` 3 or 4). Never turn a
-  missing outcome into 0.
+  missing outcome into 0. The SMR flag does not remove readmissions or children.
+- `DSITEID` is a de-identified site ID (use as the site random effect).
 - COVID-related admissions: `PANDEMIC == 1` or one of 22 pandemic sub-codes.
 - Risk adjustment: log-odds of ANZROD + hospital type (+ year), site as a random intercept.
   Do not also adjust for variables already inside ANZROD.

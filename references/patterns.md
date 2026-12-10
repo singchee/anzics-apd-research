@@ -93,14 +93,15 @@ pipeline on a CORE research extract. Follow it for this kind of study.
    older calibration although the COVID extract also had `ANZRODRiskOfDeath`; say which and
    why); `SEX` I or blank -> O. Do not set a missing *outcome* to 0: apply the SMR filter
    first, or drop missing outcomes, so unknown outcomes are not counted as survivors.
-3. **Exclusions, in this order** (`CORE_EXTRACT_MORTALITY_STEPS`): `ANZRODIsSMR == 1`; New
-   Zealand out; `READMITTED == 0`; transfers in out (`ICU_SRCE` 5, 6); transfers out to
-   another ICU out (`ICU_OUTCM` 5); palliative care / organ donation out (`TREAT_LMT` 3, 4).
-   Then the study window (SES: before 2020; COVID: Jan 2016 to Jun 2022) and study-specific
-   rules. The SMR flag already removes most of what follows it (CORE excludes under-16s,
-   readmissions, palliative care, organ donation and missing physiology or outcome from the
-   ANZROD SMR), which is why one paper filtered readmissions and the other filtered
-   treatment limitation without changing the cohort much.
+3. **Exclusions, in this order** (`CORE_EXTRACT_MORTALITY_STEPS`), each its own funnel
+   step: `ANZRODIsSMR == 1`; age 16 and over; New Zealand out; first ICU admission of the
+   stay (`AdmEpisode` 0 or 1, or `READMITTED == 0`); transfers in out (`ICU_SRCE` 5, 6);
+   transfers out to another ICU out (`ICU_OUTCM` 5); palliative care / organ donation out
+   (`TREAT_LMT` 3, 4). Then the study window (SES: before 2020; COVID: Jan 2016 to Jun 2022)
+   and study-specific rules. **Do not assume the SMR flag removes other groups:** in a 2026
+   extract `ANZRODIsSMR == 1` left readmissions and children in, although the CORE Portal's
+   SMR rules exclude them. The papers each filtered only some of these explicitly, so check
+   their cohorts before reusing their counts.
 4. **Elective surgery:** `(PLAN_ICU == 1 & ELECT_SURG == 1) | ELECT == 1`
    (`is_planned_elective_surgery()`). The SES paper excluded these admissions; the COVID
    paper kept them and described them. Decide which the question needs.
@@ -122,6 +123,16 @@ pipeline on a CORE research extract. Follow it for this kind of study.
     March 2020), seasonal decomposition, ARIMA with step and ramp terms, and an EWMA chart
     of observed vs ANZROD-expected deaths (`ewma_observed_expected()`; ANZICS uses a weight of
     0.005). Build month numbers from dates (`months_since()`), never hard-coded positions.
+
+### Traps found in real extracts
+
+- `AdmEpisode`: 0 **and** 1 both mean the first ICU admission of the stay; readmissions are 2+.
+- `ANZRODIsSMR == 1` does not remove readmissions or patients under 16.
+- `DSITEID` is a de-identified site ID: use it as the site random effect; it cannot be
+  matched to a named hospital.
+- `TREAT_LMT` codes: 1 full active management, 2 treatment limitation order, 3 palliative
+  care of a dying patient, 4 potential organ donation. Recorded on ICU admission only;
+  code 5 (unknown) was retired in 2016 and may appear in older years.
 
 ## 6. Software and reporting
 

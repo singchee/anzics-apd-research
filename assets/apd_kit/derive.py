@@ -228,15 +228,25 @@ def apply_funnel(df, steps):
     return df, pd.DataFrame(rows)
 
 
-# Steps for a CORE research extract, in the order both of Sing's papers applied them (SES 2025, COVID 2023).
-# ANZRODIsSMR == 1 already removes, by CORE's rules, patients under 16, readmissions, palliative care and
-# organ donation, and missing physiology or outcome; the later steps repeat some of that, so the funnel
-# shows most removals at the first step. Keep them anyway: they document the intent and protect
-# against an extract whose SMR flag is defined differently.
+def is_first_icu_admission(df):
+    """True for the first ICU admission of the hospital stay.
+
+    Uses AdmEpisode when the extract has it: 0 and 1 BOTH mean a first admission, 2 and above are
+    readmissions (found in a 2026 extract). Falls back to READMITTED == 0.
+    """
+    if "AdmEpisode" in df.columns:
+        return df["AdmEpisode"].fillna(0) <= 1
+    return df["READMITTED"].fillna(0) == 0
+
+
+# Steps for a CORE research extract, in the order of Sing's papers (SES 2025, COVID 2023).
+# Do NOT rely on ANZRODIsSMR to remove other groups: in a 2026 extract the flag did not remove
+# readmissions or children, whatever the CORE Portal's SMR rules say. Every exclusion is its own step.
 CORE_EXTRACT_MORTALITY_STEPS = [
     ("Eligible for the ANZROD SMR (ANZRODIsSMR == 1)", lambda d: d["ANZRODIsSMR"] == 1),
+    ("Adults (age 16 and over)", lambda d: d["AGE"] >= 16),
     ("Australian ICUs only (New Zealand excluded)", lambda d: d["JurisdictionName"] != "NZ"),
-    ("Not a readmission (READMITTED == 0)", lambda d: d["READMITTED"].fillna(0) == 0),
+    ("First ICU admission of the hospital stay (readmissions removed)", is_first_icu_admission),
     ("Not an inter-hospital transfer in (ICU_SRCE not 5 or 6)", lambda d: ~is_interhospital_transfer_in(d)),
     ("Not transferred out to another ICU (ICU_OUTCM != 5)", lambda d: d["ICU_OUTCM"] != ICU_OUTCM_TO_OTHER_ICU),
     ("Not admitted for palliative care or organ donation", lambda d: ~is_palliative_or_donation(d)),
