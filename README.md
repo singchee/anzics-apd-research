@@ -1,4 +1,4 @@
-# apd-research: an AI agent skill for ANZICS APD data
+# anzics-apd-research: an AI agent skill for ANZICS APD data
 
 **Status: draft, not yet public. Not affiliated with or endorsed by ANZICS.**
 
@@ -19,13 +19,13 @@ Copy this folder into your assistant's skills folder:
 
 | Assistant | Project | Personal |
 |---|---|---|
-| Claude Code | `.claude/skills/apd-research/` | `~/.claude/skills/apd-research/` |
-| Codex, Cursor and others | `.agents/skills/apd-research/` | `~/.agents/skills/apd-research/` |
+| Claude Code | `.claude/skills/anzics-apd-research/` | `~/.claude/skills/anzics-apd-research/` |
+| Codex, Cursor and others | `.agents/skills/anzics-apd-research/` | `~/.agents/skills/anzics-apd-research/` |
 
 Then, in your analysis folder:
 
 ```
-python <skills folder>/apd-research/scripts/init_project.py .
+python <skills folder>/anzics-apd-research/scripts/init_project.py .
 ```
 
 This adds `AGENTS.md`, the privacy and method rules every assistant reads on every task,

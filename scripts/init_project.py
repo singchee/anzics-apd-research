@@ -69,7 +69,7 @@ def main():
     existing = gitignore.read_text().splitlines() if gitignore.exists() else []
     missing = [line for line in GITIGNORE_LINES if line not in existing]
     if missing:
-        gitignore.write_text("\n".join(existing + ["# data files never go in git (apd-research)"] + missing) + "\n")
+        gitignore.write_text("\n".join(existing + ["# data files never go in git (anzics-apd-research)"] + missing) + "\n")
         print("updated: .gitignore")
 
     print("\nNext: put the real data OUTSIDE this folder and set APD_DATA_PATH to it;"

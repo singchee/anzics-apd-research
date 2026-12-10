@@ -1,6 +1,6 @@
 # Linkage to deaths and other datasets
 
-Part of the apd-research skill. Read this when the question involves deaths after
+Part of the anzics-apd-research skill. Read this when the question involves deaths after
 hospital discharge, long-term survival, or joining the APD to another dataset.
 
 

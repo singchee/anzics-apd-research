@@ -1,5 +1,5 @@
 ---
-name: apd-research
+name: anzics-apd-research
 description: Analyse ANZICS CORE Adult Patient Database (APD) ICU registry data safely. Use for any task involving APD, ANZICS, ANZROD, APACHE III-J diagnosis codes, ICU registry extracts, SMR or risk-adjusted ICU mortality, ICU cohort definitions, or linking APD to death data. Gives field definitions, cohort rules, derived variables and a mixed-effects mortality model, and keeps real patient data away from the assistant.
 ---
 

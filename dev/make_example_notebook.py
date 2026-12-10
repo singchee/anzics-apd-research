@@ -12,7 +12,7 @@ md("""
 The kit's standard pattern for "is X linked to hospital mortality once severity is accounted for?":
 a mixed-effects logistic regression in R (`lme4::glmer`), called from this notebook.
 The model is `DIED_HOSP ~ logit(ANZROD) + exposure + HospitalClassification + year + (1 | SiteID)`,
-the pattern used in the ANZICS socioeconomic status paper (apd-research skill, references/risk-adjustment.md).
+the pattern used in the ANZICS socioeconomic status paper (anzics-apd-research skill, references/risk-adjustment.md).
 
 Sections 1 to 3 run on a made-up dataset with a known answer, to show the pattern recovers it.
 Section 4 is the template for real data, run by the user only.

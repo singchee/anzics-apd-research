@@ -1,6 +1,6 @@
 # Risk-adjusted mortality on APD data
 
-Part of the apd-research skill. Use this pattern whenever
+Part of the anzics-apd-research skill. Use this pattern whenever
 the question is "is X linked to hospital (or ICU) mortality once illness severity is
 accounted for?"
 

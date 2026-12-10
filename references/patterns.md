@@ -1,6 +1,6 @@
 # Common patterns in APD research
 
-Part of the apd-research skill. These are the cohort rules,
+Part of the anzics-apd-research skill. These are the cohort rules,
 derived variables and analysis designs that recur in ANZICS CORE papers (many led or
 co-authored by David Pilcher, ANZICS CORE chair). Use them as defaults; when a question
 needs something different, say what changed and why in the notebook's markdown.

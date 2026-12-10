@@ -1,7 +1,7 @@
 # Rules for AI assistants in this APD project
 
 This project analyses ANZICS CORE Adult Patient Database (APD) data, which is patient-level
-health data. These rules apply to every task here, whether or not the apd-research skill
+health data. These rules apply to every task here, whether or not the anzics-apd-research skill
 has been loaded.
 
 ## Privacy (always)
@@ -10,7 +10,7 @@ has been loaded.
    the path in the `APD_DATA_PATH` environment variable. Do not look inside that path.
 2. **Never run code that reads the real data.** Write it; the user runs it. Cells or
    scripts that touch real data are marked `# REAL DATA: run by the user`.
-3. Write and test code against made-up data or the schema (`apd-research` skill:
+3. Write and test code against made-up data or the schema (`anzics-apd-research` skill:
    `scripts/lookup.py`).
 4. Code that touches real data must only produce aggregate results: counts, rates, model
    estimates. Hide counts below 5 and mark them as below the threshold. No row-level
@@ -21,7 +21,7 @@ has been loaded.
 
 ## Method (defaults; change only with a stated reason)
 
-- Use the apd-research skill for APD field definitions, cohort rules and models.
+- Use the anzics-apd-research skill for APD field definitions, cohort rules and models.
 - Elective surgical admission = `PLAN_ICU == 1` AND `ELECT_SURG == 1`.
 - Mortality models: `apd_kit.r_glmer.fit_risk_adjusted_glmer()`, log-odds of ANZROD plus
   hospital type, with site as a random intercept.
