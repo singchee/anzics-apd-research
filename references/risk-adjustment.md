@@ -52,8 +52,7 @@ tables only. Do not write a new glmer call, and do not swap in a Python mixed mo
   the threshold and let the user decide whether to group levels.
 - Before a real-data result goes into a paper or talk, ANZICS CORE must approve it.
 
-## Never
+## Privacy
 
-- Never run the real-data cells. Write the code against the synthetic data; the user
-  runs it on real data.
-- Never print rows, `head()`, or unique values of identifying columns.
+The aggregate-research skill's rules apply to every real-data run of this model (where the
+script runs, what it may write, small cells). They are not repeated here.

@@ -5,7 +5,9 @@
 A skill (the open Agent Skills format, `SKILL.md`) that helps AI coding assistants work with
 ANZICS CORE Adult Patient Database data: Claude Code, Codex, GitHub Copilot, Cursor and
 others that read skills. The assistant gets the field definitions, cohort rules and a
-risk-adjusted mortality model; the real data stays on your machine and is run by you.
+risk-adjusted mortality model. It holds APD knowledge only and is used together with the
+general **aggregate-research** skill (repo `singchee/secure-ai-research`), which holds every
+privacy and workflow rule. Install both.
 
 ## What the assistant sees
 
@@ -28,8 +30,8 @@ Then, in your analysis folder:
 python <skills folder>/anzics-apd-research/scripts/init_project.py .
 ```
 
-This adds `AGENTS.md`, the privacy and method rules every assistant reads on every task,
-whether or not it loads the skill.
+This adds `AGENTS.md`, which every assistant reads on every task. It points to the
+aggregate-research rules and holds the APD method defaults; it does not copy the rules.
 
 **Privacy settings are yours to set.** On first use the assistant runs
 `scripts/privacy_check.py`, which reports whether a Claude Code deny rule keeps it out of your
@@ -39,11 +41,10 @@ already manage this at user level, say so and it carries on.
 
 ## Privacy, and what this does not do
 
-- The assistant is told never to read or run code on your data, and the helpers return
-  only aggregate results. An assistant that can run commands on the machine holding the
-  data can still ignore those instructions. This kit makes exposure less likely; it
-  cannot make it impossible. If you need that guarantee, keep the data on a machine the
-  assistant cannot reach.
+- The privacy rules are in the aggregate-research skill, not here. This skill refuses to
+  work if that skill is not loaded. An assistant that can run commands on the machine holding
+  the data can still ignore instructions: this makes exposure less likely; it cannot make it
+  impossible. If you need that guarantee, keep the data on a machine the assistant cannot reach.
 - It does not give you access to APD data, ethics approval or a data agreement.
 - Results for publication or presentation need ANZICS CORE approval.
 
