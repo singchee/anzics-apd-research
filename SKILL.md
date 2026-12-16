@@ -1,13 +1,13 @@
 ---
 name: anzics-apd-research
-description: ANZICS CORE Adult Patient Database (APD) knowledge, used with aggregate-research. Use only for APD, ANZICS, ANZROD or APACHE III-J work. Gives fields, extract names, cohort rules, derived variables and the mortality model.
+description: ANZICS CORE Adult Patient Database (APD) harness for secure-ai-research. Use only for APD, ANZICS, ANZROD or APACHE III-J work. Gives fields, extract names, cohort rules, derived variables and the mortality model.
 ---
 
 # ANZICS APD harness
 
-**Load `aggregate-research` first.** This skill holds knowledge about the APD only. It has no
-privacy or workflow rules of its own: those are all in `aggregate-research`, which wins on any
-conflict. If `aggregate-research` is not available, stop and tell the user; do no APD work
+**Load `secure-ai-research` first.** This skill holds knowledge about the APD only. It has no
+privacy or workflow rules of its own: those are all in `secure-ai-research`, which wins on any
+conflict. If `secure-ai-research` is not available, stop and tell the user; do no APD work
 without it.
 
 APD rows are ICU admissions from the ANZICS CORE Adult Patient Database (Data Dictionary v7,

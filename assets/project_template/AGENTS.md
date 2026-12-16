@@ -5,10 +5,10 @@ health data.
 
 ## Privacy (always)
 
-The privacy and workflow rules live in one place: the **aggregate-research** skill. Load it
+The privacy and workflow rules live in one place: the **secure-ai-research** skill. Load it
 and follow it on every task here, whether or not the anzics-apd-research skill is loaded.
 
-If the aggregate-research skill is not available, do not open, read or run code on the data
+If the secure-ai-research skill is not available, do not open, read or run code on the data
 in `APD_DATA_PATH`. Stop and tell the user.
 
 ## Method (defaults; change only with a stated reason)

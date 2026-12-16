@@ -5,7 +5,7 @@ Usage:  python init_project.py PROJECT_FOLDER
 
 It copies:
   apd_kit/             derived variables, exclusion funnel, R model runner and R template
-  AGENTS.md            points to the aggregate-research rules; APD method defaults
+  AGENTS.md            points to the secure-ai-research rules; APD method defaults
   CLAUDE.md            points Claude Code at AGENTS.md
   environment.yml      Python + R + lme4 + arrow in one conda environment
   0 Example risk-adjusted mortality (glmer).ipynb   worked example on made-up data

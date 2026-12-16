@@ -6,7 +6,7 @@ A skill (the open Agent Skills format, `SKILL.md`) that helps AI coding assistan
 ANZICS CORE Adult Patient Database data: Claude Code, Codex, GitHub Copilot, Cursor and
 others that read skills. The assistant gets the field definitions, cohort rules and a
 risk-adjusted mortality model. It holds APD knowledge only and is used together with the
-general **aggregate-research** skill (repo `singchee/secure-ai-research`), which holds every
+general **secure-ai-research** skill (repo `singchee/secure-ai-research`), which holds every
 privacy and workflow rule. Install both.
 
 ## What the assistant sees
@@ -31,7 +31,7 @@ python <skills folder>/anzics-apd-research/scripts/init_project.py .
 ```
 
 This adds `AGENTS.md`, which every assistant reads on every task. It points to the
-aggregate-research rules and holds the APD method defaults; it does not copy the rules.
+secure-ai-research rules and holds the APD method defaults; it does not copy the rules.
 
 **Privacy settings are yours to set.** On first use the assistant runs
 `scripts/privacy_check.py`, which reports whether a Claude Code deny rule keeps it out of your
@@ -41,7 +41,7 @@ already manage this at user level, say so and it carries on.
 
 ## Privacy, and what this does not do
 
-- The privacy rules are in the aggregate-research skill, not here. This skill refuses to
+- The privacy rules are in the secure-ai-research skill, not here. This skill refuses to
   work if that skill is not loaded. An assistant that can run commands on the machine holding
   the data can still ignore instructions: this makes exposure less likely; it cannot make it
   impossible. If you need that guarantee, keep the data on a machine the assistant cannot reach.

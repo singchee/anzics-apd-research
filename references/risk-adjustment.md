@@ -54,5 +54,5 @@ tables only. Do not write a new glmer call, and do not swap in a Python mixed mo
 
 ## Privacy
 
-The aggregate-research skill's rules apply to every real-data run of this model (where the
+The secure-ai-research skill's rules apply to every real-data run of this model (where the
 script runs, what it may write, small cells). They are not repeated here.
